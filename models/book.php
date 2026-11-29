@@ -1,9 +1,10 @@
 <?php
 
 declare(strict_types=1);
-
 class Book
 {
+    private PDO $pdo;
+
     public function __construct(
         public private(set) ?int $id = null,
         public private(set) ?string $title = null,
@@ -15,14 +16,15 @@ class Book
         public private(set) ?string $description = null,
         public private(set) ?string $website = null,
         public private(set) ?string $name = null
-    ) {}
+    ) {
+        $this->pdo = Database::db();
+    }
     /**
      * On récupère la liste des livres avec le nom de leur auteur
      */
     public function getListBooks(): array
     {
-        global $pdo;
-        $stmt = $pdo->query(
+        $stmt = $this->pdo->query(
             'SELECT `books`.*, `authors`.`name`
          FROM `books`
          INNER JOIN `authors` ON `books`.`author_id` = `authors`.`id`
@@ -37,8 +39,7 @@ class Book
      */
     public function getBook(int $id): Book|false
     {
-        global $pdo;
-        $stmt = $pdo->prepare(
+        $stmt = $this->pdo->prepare(
             'SELECT `books`.*, `authors`.`name`
          FROM `books`
          INNER JOIN `authors` ON `books`.`author_id` = `authors`.`id`
@@ -55,8 +56,7 @@ class Book
      */
     public function deleteBook(int $id): bool
     {
-        global $pdo;
-        $stmt = $pdo->prepare('DELETE FROM `books` WHERE `id` = ?');
+        $stmt = $this->pdo->prepare('DELETE FROM `books` WHERE `id` = ?');
         $stmt->execute([$id]);
         return $stmt->rowCount() > 0;
     }
