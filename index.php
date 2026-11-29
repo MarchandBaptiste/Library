@@ -18,6 +18,9 @@ require_once DOCUMENT_ROOT . "/utils/viewsUtils.php";
 require_once DOCUMENT_ROOT . '/controllers/books.php';
 require_once DOCUMENT_ROOT . '/controllers/authors.php';
 
+// $bookController = new BookController();
+$authorController = new AuthorController();
+
 // Paramètre de routage
 $page = $_GET['page'] ?? '';
 
@@ -25,7 +28,7 @@ $page = $_GET['page'] ?? '';
 match ($page) {
     '', 'home' => list_ctrl(),
     'book' => book_ctrl(),
-    'author' => author_ctrl(),
+    'author' => $authorController->author_ctrl(),
     'delete' => delete_ctrl(),
     default => list_ctrl(),
 };
