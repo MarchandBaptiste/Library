@@ -5,7 +5,6 @@ require_once __DIR__ . '/config/constants.php';
 
 // Connexion à la base de données
 require_once DOCUMENT_ROOT . '/helpers/db_connect.php';
-$pdo = db();
 
 // Modèles
 require_once DOCUMENT_ROOT . '/models/book.php';
