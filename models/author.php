@@ -3,11 +3,15 @@
 declare(strict_types=1);
 class Author
 {
+    private PDO $pdo;
+
     public function __construct(
         public private(set) ?int $id = null,
         public private(set) ?string $name = null,
         public private(set) ?string $biography = null
-    ) {}
+    ) {
+        $this->pdo = Database::db();
+    }
 
     /**
      * On récupère un auteur par son id
@@ -15,8 +19,7 @@ class Author
      */
     public function getAuthor(int $id): Author|false
     {
-        global $pdo;
-        $stmt = $pdo->prepare('SELECT * FROM `authors` WHERE `id` = ?');
+        $stmt = $this->pdo->prepare('SELECT * FROM `authors` WHERE `id` = ?');
         $stmt->setFetchMode(PDO::FETCH_CLASS | PDO::FETCH_PROPS_LATE, Author::class);
         $stmt->execute([$id]);
         return $stmt->fetch();
@@ -28,8 +31,7 @@ class Author
      */
     public function getBooksAuthor(int $authorId): array
     {
-        global $pdo;
-        $stmt = $pdo->prepare(
+        $stmt = $this->pdo->prepare(
             'SELECT * FROM `books` WHERE `author_id` = ? ORDER BY `title` ASC'
         );
         $stmt->execute([$authorId]);
