@@ -291,3 +291,14 @@ Cette phase conserve les acquis de la V3 (MVC) et de la V4 (buffer) et fait pass
 - **Fin des tableaux associatifs** : `fetchAll(PDO::FETCH_CLASS | PDO::FETCH_PROPS_LATE, Book::class)` et `setFetchMode(...)` + `fetch()` maintenant instances de `Book` / `Author`.
 - **Retours cohérents** : `getBook()` → `Book|false`, `getAuthor()` → `Author|false`, `getListBooks()` et `getBooksAuthor()` → tableaux d'objets `Book[]`.
 - **Templates adaptés** : `$book->title`, `$book->author_id`, `$author->biography` remplacent `$book['title']`, etc...
+
+## V6 
+
+## V6 - Professionnaliser l'organisation du projet 
+
+Le projet grossit. Le chargement des fichiers devient fastidieux à maintenir et l'arrivée d'un nouveau développeur sur le dépôt nécessiterait trop d'explications implicites sur l'organisation du code. 
+
+### Mission : 
+- Relever les freins actuels à la scalabilité et à la standardisation du dépôt (Migration l'ensemble du code en orienté objet). 
+- Proposer et mettre en place les outils et conventions standards de l'écosystème PHP pour automatiser le chargement du code et homogénéiser sa structure. 
+- Gérer les dépendance du projet avec composer
