@@ -16,7 +16,7 @@ class BooksController
     /**
      * Page d'accueil liste de tous les livres
      */
-    public function list_ctrl(): void
+    public function index(): void
     {
         $books = $this->booksModel->getListBooks();
         $title = 'Catalogue';
@@ -27,7 +27,7 @@ class BooksController
     /**
      * Page d'un livre
      */
-    public function book_ctrl(): void
+    public function show(): void
     {
         $book_id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
         if (!$book_id || $book_id < 1) {
@@ -47,7 +47,7 @@ class BooksController
     /**
      * Suppression d'un livre
      */
-    public function delete_ctrl(): void
+    public function delete(): void
     {
         $book_id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
         if (!$book_id || $book_id < 1) {

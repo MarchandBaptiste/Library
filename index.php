@@ -4,18 +4,19 @@ declare(strict_types=1);
 require_once __DIR__ . '/config/constants.php';
 require DOCUMENT_ROOT . '/vendor/autoload.php';
 
-use Library\Controllers\BooksController;
-use Library\Controllers\AuthorsController;
-
-$bookController = new BooksController();
-$authorController = new AuthorsController();
-
-$page = $_GET['page'] ?? '';
-
-match ($page) {
-    '', 'home' => $bookController->list_ctrl(),
-    'book' => $bookController->book_ctrl(),
-    'author' => $authorController->author_ctrl(),
-    'delete' => $bookController->delete_ctrl(),
-    default => $bookController->list_ctrl(),
-};
+$adresse = $_SERVER['REQUEST_URI'] ?? '/';
+$path = parse_url($adresse, PHP_URL_PATH) ?: '/';
+$segments = array_values(array_filter(
+    explode('/', trim($path, '/')),
+    static fn(string $segment): bool => $segment !== ''
+));
+$data = empty($segments) ? ['books', 'index'] : $segments;
+var_dump($data);
+$controllerName = 'Library\\Controllers\\'.$data[0].'Controller';
+$methodeName = $data[1];
+try{
+    (new $controllerName)->$methodeName();
+}
+catch (error){
+    echo 'error';
+}
