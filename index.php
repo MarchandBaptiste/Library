@@ -3,7 +3,6 @@
 declare(strict_types=1);
 require_once __DIR__ . '/config/constants.php';
 require DOCUMENT_ROOT . '/vendor/autoload.php';
-require_once DOCUMENT_ROOT . '/src/Utils/viewsUtils.php';
 
 use Library\Controllers\BooksController;
 use Library\Controllers\AuthorsController;

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Library\Controllers;
 use Library\Models\Author;
-use function Library\Utils\renderViews;
+use Library\Utils\ViewsUtils;
 
 class AuthorsController
 {
@@ -36,6 +36,6 @@ class AuthorsController
         $title = $author->name;
         $heading = $author->name;
 
-        renderViews("authors/author", compact('title', 'heading', 'books', 'author'));
+        ViewsUtils::renderViews("authors/author", compact('title', 'heading', 'books', 'author'));
     }
 }

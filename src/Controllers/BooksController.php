@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Library\Controllers;
 
 use Library\Models\Book;
-use function Library\Utils\renderViews;
+use Library\Utils\ViewsUtils;
 
 class BooksController
 {
@@ -21,7 +21,7 @@ class BooksController
         $books = $this->booksModel->getListBooks();
         $title = 'Catalogue';
         $heading = 'Catalogue des livres';
-        renderViews("books/home", compact('title', 'books', 'heading'));
+        ViewsUtils::renderViews("books/home", compact('title', 'books', 'heading'));
     }
 
     /**
@@ -41,7 +41,7 @@ class BooksController
         }
         $title = $book->title;
         $heading = $book->title;
-        renderViews("books/book", compact('title', 'book_id', 'heading', 'book'));
+        ViewsUtils::renderViews("books/book", compact('title', 'book_id', 'heading', 'book'));
     }
 
     /**
