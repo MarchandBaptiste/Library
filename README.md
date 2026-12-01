@@ -1,16 +1,14 @@
 # Audit et évolution d'une application PHP
 
-Compte rendu des modifications effectuées lors de la première phase de reprise du projet. L'objectif était d'auditer l'existant, de corriger les problèmes structurels et de sécuriser l'application tout en conservant le paradigme procédural actuel, sans régression fonctionnelle.
+Compte rendu de la reprise du projet : audit de l'existant, correction des problèmes structurels et sécurisation, sans régression fonctionnelle.
 
 ## 1. Constats initiaux
 
-Lors de l'exploration de la base de code d'origine, plusieurs points bloquants pour la maintenabilité et le travail en équipe ont été identifiés :
-
-- **Absence de séparation des responsabilités** : Les fichiers de vues (`index.php`, `book.php`, `author.php`) mélangeaient HTML, connexion à la base de données, requêtes SQL et logique métier.
-- **Duplication de code** : L'en-tête (`header`), le pied de page (`footer`) et la connexion à la base de données étaient répétés dans plusieurs fichiers.
-- **Arborescence plate et désordonnée** : Les fichiers de base de données, les scripts de traitement (`delete-book.php`) et les vues se trouvaient au même niveau. Un fichier de base de données parasite (`source-etudiantdatabase.sqlite`) traînait également à la racine.
-- **Chemins relatifs fragiles** : Les inclusions et l'accès à la base de données reposaient sur des chemins relatifs susceptibles de casser lors de tout déplacement de fichier.
-- **Manque de gestion d'erreurs** : Aucune vérification d'existence ni erreur `404` n'était prévue pour les identifiants invalides (livres, auteurs ou suppressions).
+- **Aucune séparation des responsabilités** : HTML, connexion à la base, SQL et logique métier mélangés dans les mêmes fichiers.
+- **Code dupliqué** : header, footer et connexion à la base répétés dans plusieurs fichiers.
+- **Arborescence** : base de données, scripts de traitement et vues au même niveau, avec un fichier `.sqlite` parasite à la racine.
+- **Chemins relatifs fragiles** : inclusions et accès à la base cassés au moindre déplacement de fichier.
+- **Aucune gestion d'erreurs** : pas de vérification d'existence ni de `404` sur les identifiants invalides.
 
 ## Évolution de l'arborescence
 
@@ -99,31 +97,13 @@ Lors de l'exploration de la base de code d'origine, plusieurs points bloquants p
             delete-book.php
 ```
 
-## V2 - Détail des améliorations apportées
+## V2 - Améliorations
 
-### Architecture et configuration
-
-- **Centralisation des constantes (`config/constants.php`)** : Création d'un dossier `config` et définition de la constante `DOCUMENT_ROOT`. Son utilisation dans les fichiers et dans la connexion à la base de données garantit des chemins absolus fiables.
-- **Réorganisation des assets (`assets/`)** :
-  - Séparation des fichiers de style dans `assets/style/css/` et `assets/style/scss/`.
-  - **Modularisation du SCSS** : Découpage de l'ancien fichier unique `style.scss` en plusieurs fichiers partiels organisés par rôle (`abstracts/`, `bases/`, `layouts/`) et regroupés dans `main.scss`, afin de simplifier la lecture, le repérage et la maintenance du style.
-  - Création d'un dossier `assets/js/` contenant `script.js`, avec correction du lien d'appel dans le header.
-- **Isolation des traitements (`Utils/`)** : Déplacement de `delete-book.php` dans un dossier `Utils/` dédié, avec mise à jour des liens et des redirections pour assurer le bon fonctionnement de la suppression.
-
-### Base de données et requêtes SQL
-
-- **Regroupement des fichiers BDD (`database/`)** : Déplacement de `database.sqlite` et `library.sql` dans un dossier dédié.
-- **Connexion centralisée (`Helpers/db_connect.php`)** : Extraction et correction de la connexion SQLite dans un fichier helper unique, utilisant `DOCUMENT_ROOT`.
-
-### Modularité des vues (Partials)
-
-- **Factorisation du HTML (`partials/header.php` et `partials/footer.php`)** : Découpage des éléments communs et intégration via `include` sur l'ensemble des pages (`index.php`, `book.php`, `author.php`).
-- **Titres dynamiques** : Mise en place et correction de l'affichage dynamique du titre de chaque page, avec ajustement de l'ordre d'appel du header.
-
-### Fiabilité, gestion d'erreurs et UX
-
-- **Gestion des erreurs 404** : Ajout de vérifications et de réponses `404` dans `book.php`, `author.php` (contrôle de l'ID auteur) et `delete-book.php`.
-- **Sécurisation de la suppression** : Ajout d'une vérification de l'existence du livre en base avant de procéder à sa suppression dans `delete-book.php`.
+- **Configuration** : constante `DOCUMENT_ROOT` dans `config/constants.php` pour des chemins absolus fiables.
+- **Assets** : réorganisés en `css/`, `scss/` (découpé en partiels `abstracts/`, `bases/`, `layouts/`) et `js/`.
+- **Base de données** : fichiers regroupés dans `database/`, connexion centralisée dans `Helpers/db_connect.php`.
+- **Vues** : header et footer factorisés en partials, titres de page dynamiques.
+- **Fiabilité** : erreurs `404` ajoutées, existence du livre vérifiée avant suppression.
 
 ### V3
 
@@ -198,13 +178,9 @@ Lors de l'exploration de la base de code d'origine, plusieurs points bloquants p
     └───Utils
 ```
 
-## V3 - Détail des améliorations apportées
+## V3 - Améliorations
 
-Cette phase conserve les acquis de la V2 et fait évoluer l'application vers une architecture MVC, sans changement fonctionnel pour l'utilisateur.
-
-### Architecture et configuration
-
-- **Mise en place du modèle MVC** : séparation stricte des responsabilités entre les modèles (accès aux données), les contrôleurs (traitement des requêtes) et les vues (affichage). Le SQL ne se trouve plus que dans `Models/`, le HTML uniquement dans `templates/`.
+- **Architecture MVC** : le SQL uniquement dans `Models/`, le traitement des requêtes dans `Controllers/`, le HTML uniquement dans `templates/`.
 
 ### V4
 
@@ -276,33 +252,19 @@ Cette phase conserve les acquis de la V2 et fait évoluer l'application vers une
         viewsUtils.php
 ```
 
-## V4 - Détail des améliorations apportées
+## V4 - Améliorations
 
-Cette phase conserve les acquis de la V3 et fait évoluer l'application vers une architecture buffer, sans changement fonctionnel pour l'utilisateur.
-
-### Architecture et configuration
-
-- **Mise en place du buffer** : Mise en place du buffer : création d'un dossier `Utils/` afin de charger les différentes views, création d'un fichier `default.php` qui contient le header et le footer ainsi que la zone d'affichage dynamique. Enfin, utilisation de compact() dans l'appel de la fonction renderViews() dans les contrôleurs pour passer en paramètre les variables demandées.
+- **Buffer** : `Utils/viewsUtils.php` charge les vues, `templates/default.php` contient header, footer et zone dynamique. Les contrôleurs passent leurs variables via `compact()` dans `renderViews()`.
 
 ## V5
 
-L'arborescence reste identique à la V4 : seule l'organisation interne des modèles, des contrôleurs et des vues évolue.
+Arborescence identique à la V4.
 
-## V5 - Détail des améliorations apportées
+## V5 - Améliorations
 
-Cette phase conserve les acquis de la V3 (MVC) et de la V4 (buffer) et fait passer les modèles du paradigme procédural à la programmation orientée objet, sans changement fonctionnel pour l'utilisateur.
-
-### Modèles orientés objet
-
-- **Création des classes `Book` et `Author`** (`Models/book.php`, `Models/author.php`) : les anciennes fonctions deviennent des méthodes publiques.
-- **Propriétés typées** : chaque colonne de la base est représentée par une propriété nullable (`?int $id`, `?string $title`, ...) avec `private(set)`.
-- **Typage strict** : `declare(strict_types=1)` dans les deux modèles et types de retour explicites (`Book|false`, `Author|false`, `array`, `bool`).
-
-### Hydratation des données (PDO → objets)
-
-- **Fin des tableaux associatifs** : `fetchAll(PDO::FETCH_CLASS | PDO::FETCH_PROPS_LATE, Book::class)` et `setFetchMode(...)` + `fetch()` maintenant instances de `Book` / `Author`.
-- **Retours cohérents** : `getBook()` → `Book|false`, `getAuthor()` → `Author|false`, `getListBooks()` et `getBooksAuthor()` → tableaux d'objets `Book[]`.
-- **Templates adaptés** : `$book->title`, `$book->author_id`, `$author->biography` remplacent `$book['title']`, etc...
+- **Modèles orientés objet** : classes `Book` et `Author`, les anciennes fonctions deviennent des méthodes publiques.
+- **Propriétés typées** nullables avec `private(set)`, `declare(strict_types=1)` et types de retour explicites.
+- **Hydratation PDO** : `FETCH_CLASS` renvoie des objets au lieu de tableaux associatifs, les templates utilisent `$book->title` au lieu de `$book['title']`.
 
 ## V6 - Professionnaliser l'organisation du projet
 
