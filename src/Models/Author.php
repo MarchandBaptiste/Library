@@ -1,6 +1,11 @@
 <?php
 
 declare(strict_types=1);
+
+namespace Library\Models;
+use PDO;
+use Library\Helpers\Database;
+
 class Author
 {
     private PDO $pdo;

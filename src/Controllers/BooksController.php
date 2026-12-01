@@ -1,7 +1,13 @@
 <?php
 
 declare(strict_types=1);
-class BookController
+
+namespace Library\Controllers;
+
+use Library\Models\Book;
+use Library\Utils\ViewsUtils;
+
+class BooksController
 {
     public function __construct(
         private readonly Book $booksModel = new Book(),
@@ -10,18 +16,18 @@ class BookController
     /**
      * Page d'accueil liste de tous les livres
      */
-    public function list_ctrl(): void
+    public function index(): void
     {
         $books = $this->booksModel->getListBooks();
         $title = 'Catalogue';
         $heading = 'Catalogue des livres';
-        renderViews("books/home", compact('title', 'books', 'heading'));
+        ViewsUtils::renderViews("books/index", compact('title', 'books', 'heading'));
     }
 
     /**
      * Page d'un livre
      */
-    public function book_ctrl(): void
+    public function show(): void
     {
         $book_id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
         if (!$book_id || $book_id < 1) {
@@ -35,13 +41,13 @@ class BookController
         }
         $title = $book->title;
         $heading = $book->title;
-        renderViews("books/book", compact('title', 'book_id', 'heading', 'book'));
+        ViewsUtils::renderViews("books/show", compact('title', 'book_id', 'heading', 'book'));
     }
 
     /**
      * Suppression d'un livre
      */
-    public function delete_ctrl(): void
+    public function delete(): void
     {
         $book_id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
         if (!$book_id || $book_id < 1) {

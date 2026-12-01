@@ -6,7 +6,7 @@
     <ul>
         <?php foreach ($books as $book): ?>
             <li>
-                <a href="index.php?page=book&id=<?= (int) $book->id ?>">
+                <a href="/books/show?id=<?= (int) $book->id ?>">
                     <?= htmlspecialchars($book->title) ?>
                 </a>
             </li>

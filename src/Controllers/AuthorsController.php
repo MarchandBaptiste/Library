@@ -2,7 +2,11 @@
 
 declare(strict_types=1);
 
-class AuthorController
+namespace Library\Controllers;
+use Library\Models\Author;
+use Library\Utils\ViewsUtils;
+
+class AuthorsController
 {
     public function __construct(
         private Author $authorModel = new Author(),
@@ -11,10 +15,10 @@ class AuthorController
     /**
      * Page d'un auteur et de ses livres
      */
-    public function author_ctrl(): void
+    public function show(): void
     {
         $author_id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
-        
+
         if (!$author_id || $author_id < 1) {
             http_response_code(400);
             die("Vous devez définir un paramètre id valide dans l'url");
@@ -32,6 +36,6 @@ class AuthorController
         $title = $author->name;
         $heading = $author->name;
 
-        renderViews("authors/author", compact('title', 'heading', 'books', 'author'));
+        ViewsUtils::renderViews("authors/index", compact('title', 'heading', 'books', 'author'));
     }
 }

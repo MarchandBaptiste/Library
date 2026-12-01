@@ -1,7 +1,7 @@
 <section>
     <h2><?= htmlspecialchars($book->subtitle ?? '') ?></h2>
     <h3>
-        <a href="index.php?page=author&id=<?= (int) $book->author_id ?>">
+        <a href="/authors/show?id=<?= (int) $book->author_id ?>">
             <i><?= htmlspecialchars($book->name) ?></i>
         </a>
     </h3>

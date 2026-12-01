@@ -1,3 +1,4 @@
 # Bases de données SQLite
 *.sqlite
 *.sqlite3
+/vendor/
