@@ -1,7 +1,7 @@
 <?php
 
 declare(strict_types=1);
-define('DOCUMENT_ROOT', $_SERVER['DOCUMENT_ROOT']);
+require_once __DIR__ . '/config/constants.php';
 require DOCUMENT_ROOT . '/vendor/autoload.php';
 require_once DOCUMENT_ROOT . '/src/Utils/viewsUtils.php';
 
