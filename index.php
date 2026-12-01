@@ -1,29 +1,17 @@
 <?php
 
-// Configuration
+declare(strict_types=1);
 require_once __DIR__ . '/config/constants.php';
+require DOCUMENT_ROOT . '/vendor/autoload.php';
 
-// Connexion à la base de données
-require_once DOCUMENT_ROOT . '/helpers/db_connect.php';
+use Library\Controllers\BooksController;
+use Library\Controllers\AuthorsController;
 
-// Modèles
-require_once DOCUMENT_ROOT . '/models/book.php';
-require_once DOCUMENT_ROOT . '/models/author.php';
+$bookController = new BooksController();
+$authorController = new AuthorsController();
 
-// Utils
-require_once DOCUMENT_ROOT . "/utils/viewsUtils.php";
-
-// Contrôleurs
-require_once DOCUMENT_ROOT . '/controllers/books.php';
-require_once DOCUMENT_ROOT . '/controllers/authors.php';
-
-$bookController = new BookController();
-$authorController = new AuthorController();
-
-// Paramètre de routage
 $page = $_GET['page'] ?? '';
 
-// Routeur
 match ($page) {
     '', 'home' => $bookController->list_ctrl(),
     'book' => $bookController->book_ctrl(),

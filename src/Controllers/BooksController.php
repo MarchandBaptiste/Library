@@ -1,7 +1,13 @@
 <?php
 
 declare(strict_types=1);
-class BookController
+
+namespace Library\Controllers;
+
+use Library\Models\Book;
+use Library\Utils\ViewsUtils;
+
+class BooksController
 {
     public function __construct(
         private readonly Book $booksModel = new Book(),
@@ -15,7 +21,7 @@ class BookController
         $books = $this->booksModel->getListBooks();
         $title = 'Catalogue';
         $heading = 'Catalogue des livres';
-        renderViews("books/home", compact('title', 'books', 'heading'));
+        ViewsUtils::renderViews("books/home", compact('title', 'books', 'heading'));
     }
 
     /**
@@ -35,7 +41,7 @@ class BookController
         }
         $title = $book->title;
         $heading = $book->title;
-        renderViews("books/book", compact('title', 'book_id', 'heading', 'book'));
+        ViewsUtils::renderViews("books/book", compact('title', 'book_id', 'heading', 'book'));
     }
 
     /**

@@ -1,6 +1,12 @@
 <?php
 
 declare(strict_types=1);
+
+namespace Library\Models;
+
+use PDO;
+use Library\Helpers\Database;
+
 class Book
 {
     private PDO $pdo;

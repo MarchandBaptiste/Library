@@ -1,4 +1,5 @@
-<?php foreach ($books as $book): ?>
+<?php 
+foreach ($books as $book): ?>
     <div class="book-card">
         <h2 class="book-card__heading">
             <?= htmlspecialchars($book->title) ?>
