@@ -4,18 +4,20 @@ declare(strict_types=1);
 require_once __DIR__ . '/config/constants.php';
 require DOCUMENT_ROOT . '/vendor/autoload.php';
 
-use Library\Controllers\BooksController;
-use Library\Controllers\AuthorsController;
+$path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+$segments = array_values(array_filter(explode('/', trim($path, '/'))));
+$controllerName = 'Library\\Controllers\\' . ucfirst($segments[0] ?? 'books') . 'Controller';
+$methodName = $segments[1] ?? 'index';
+try {
+    $controller = new $controllerName();
 
-$bookController = new BooksController();
-$authorController = new AuthorsController();
+    if (!is_callable([$controller, $methodName])) {
+        http_response_code(404);
+        exit('Page introuvable');
+    }
 
-$page = $_GET['page'] ?? '';
-
-match ($page) {
-    '', 'home' => $bookController->list_ctrl(),
-    'book' => $bookController->book_ctrl(),
-    'author' => $authorController->author_ctrl(),
-    'delete' => $bookController->delete_ctrl(),
-    default => $bookController->list_ctrl(),
-};
+    $controller->$methodName();
+} catch (Throwable $e) {
+    http_response_code(404);
+    exit('Page introuvable');
+}
