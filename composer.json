@@ -1,0 +1,15 @@
+{
+  "name": "golf-man/library",
+  "autoload": {
+    "psr-4": {
+      "Library\\": "src/"
+    }
+  },
+  "authors": [
+    {
+      "name": "Marchand",
+      "email": "baptistemarchand2007@gmail.com"
+    }
+  ],
+  "require": {}
+}

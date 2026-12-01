@@ -1,7 +1,14 @@
 <?php
 
 declare(strict_types=1);
-class BookController
+
+namespace Library\Controllers;
+
+use Library\Models\Book;
+// use Library\Models\Author;
+use function Library\Utils\renderViews;
+
+class BooksController
 {
     public function __construct(
         private readonly Book $booksModel = new Book(),
