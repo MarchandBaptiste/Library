@@ -21,7 +21,7 @@ class BooksController
         $books = $this->booksModel->getListBooks();
         $title = 'Catalogue';
         $heading = 'Catalogue des livres';
-        ViewsUtils::renderViews("books/home", compact('title', 'books', 'heading'));
+        ViewsUtils::renderViews("books/index", compact('title', 'books', 'heading'));
     }
 
     /**
@@ -41,7 +41,7 @@ class BooksController
         }
         $title = $book->title;
         $heading = $book->title;
-        ViewsUtils::renderViews("books/book", compact('title', 'book_id', 'heading', 'book'));
+        ViewsUtils::renderViews("books/show", compact('title', 'book_id', 'heading', 'book'));
     }
 
     /**

@@ -371,17 +371,17 @@ Le projet grossit. Le chargement des fichiers devient fastidieux à maintenir et
 │   │       Book.php
 │   │       
 │   └───Utils
-│           ViewsUtils.php
+│           viewsUtils.php
 │           
 ├───templates
 │   │   default.php
 │   │   
 │   ├───authors
-│   │       author.php
+│   │       index.php
 │   │       
 │   └───books
-│           book.php
-│           home.php
+│           index.php
+│           show.php
 │           
 └───vendor
     │   autoload.php
@@ -394,4 +394,5 @@ Le projet grossit. Le chargement des fichiers devient fastidieux à maintenir et
             autoload_static.php
             ClassLoader.php
             LICENSE
+            
 ```
