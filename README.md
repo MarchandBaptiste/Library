@@ -313,6 +313,7 @@ Le projet grossit. Le chargement des fichiers devient fastidieux à maintenir et
 - Relever les freins actuels à la scalabilité et à la standardisation du dépôt (Migration l'ensemble du code en orienté objet).
 - Proposer et mettre en place les oUtils et conventions standards de l'écosystème PHP pour automatiser le chargement du code et homogénéiser sa structure.
 - Gérer les dépendance du projet avec composer
+- `index.php` : front controller : lit l'URI, en extrait le contrôleur (premier segment) et la méthode (second segment) et instancie dynamiquement la classe correspondante chargée automatiquement par l'autoloader PSR-4 de Composer
 
 ```text
 │   .gitignore
