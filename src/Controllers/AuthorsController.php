@@ -15,7 +15,7 @@ class AuthorsController
     /**
      * Page d'un auteur et de ses livres
      */
-    public function author_ctrl(): void
+    public function show(): void
     {
         $author_id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 
