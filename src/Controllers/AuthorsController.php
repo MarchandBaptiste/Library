@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 namespace Library\Controllers;
-use Library\Models\Book;
 use Library\Models\Author;
 use function Library\Utils\renderViews;
 
