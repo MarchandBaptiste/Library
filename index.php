@@ -13,11 +13,11 @@ try {
 
     if (!is_callable([$controller, $methodName])) {
         http_response_code(404);
-        exit('Page introuvable');
+        header('Location: /templates/404.php');
     }
 
     $controller->$methodName();
 } catch (Throwable $e) {
     http_response_code(404);
-    exit('Page introuvable');
+    header('Location: /templates/404.php');
 }
