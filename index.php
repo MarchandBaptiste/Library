@@ -13,11 +13,19 @@ try {
 
     if (!is_callable([$controller, $methodName])) {
         http_response_code(404);
-        exit('Page introuvable');
+        \Library\Utils\ViewsUtils::renderViews('404', [
+            'title'   => 'Page introuvable',
+            'heading' => 'Erreur 404',
+        ]);
+        exit;
     }
 
     $controller->$methodName();
 } catch (Throwable $e) {
     http_response_code(404);
-    exit('Page introuvable');
+    \Library\Utils\ViewsUtils::renderViews('404', [
+        'title'   => 'Page introuvable',
+        'heading' => 'Erreur 404',
+    ]);
+    exit;
 }
