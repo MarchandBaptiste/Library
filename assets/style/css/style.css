@@ -4,6 +4,14 @@
   box-sizing: border-box;
 }
 
+.error-page {
+  margin: auto 0;
+}
+.error-page__title {
+  text-transform: uppercase;
+  color: red;
+}
+
 /*
 HEADER
 */
