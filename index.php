@@ -14,7 +14,7 @@ try {
     if (!is_callable([$controller, $methodName])) {
         http_response_code(404);
         \Library\Utils\ViewsUtils::renderViews('404', [
-            'title'   => 'Page introuvable',
+            'title' => 'Page introuvable',
             'heading' => 'Erreur 404',
         ]);
         exit;
@@ -24,7 +24,7 @@ try {
 } catch (Throwable $e) {
     http_response_code(404);
     \Library\Utils\ViewsUtils::renderViews('404', [
-        'title'   => 'Page introuvable',
+        'title' => 'Page introuvable',
         'heading' => 'Erreur 404',
     ]);
     exit;
